@@ -47,8 +47,6 @@ Open your terminal or Git Bash and run:
 python -m pip install git+https://github.com/hexa-source/OWLIX.git
 ```
 
-Replace `YOUR_USERNAME` with the GitHub username that owns the repository.
-
 This installs OWLIX and its declared dependencies.
 
 ### Verify installation
