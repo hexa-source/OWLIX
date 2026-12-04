@@ -44,7 +44,7 @@ Before installing OWLIX, ensure that you have:
 Open your terminal or Git Bash and run:
 
 ```bash
-python -m pip install git+https://github.com/YOUR_USERNAME/OWLIX.git
+python -m pip install git+https://github.com/hexa-source/OWLIX.git
 ```
 
 Replace `YOUR_USERNAME` with the GitHub username that owns the repository.
