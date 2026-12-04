@@ -38,3 +38,8 @@ include = [
     "commands*",
     "config*",    
 ]
+
+[tool.setuptools.package-data]
+owllix = [
+    ".docs/*.html"
+]
