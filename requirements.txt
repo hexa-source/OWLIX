@@ -1,0 +1,10 @@
+
+joblib
+matplotlib
+seaborn
+pandas
+numpy
+scikit-learn
+prompt-toolkit
+rich
+
