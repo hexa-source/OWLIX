@@ -237,7 +237,7 @@ def owlix_command(arguments):
             print("  config    Manage OWLIX configuration")
             return
         if args.doc:
-            doc_path = Path("~/Desktop/flexisaf/classification/owlix/.docs/index.html").expanduser()
+            doc_path = Path(".docs/index.html").expanduser()
 
             if not doc_path.exists():
                 print("owlix: documentation file not found.")
