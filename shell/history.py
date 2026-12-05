@@ -8,7 +8,7 @@ class CommandHistory:
     """Persistent command history for OWLIX."""
 
     def __init__(self, history_file=None):
-        default_path = Path.home()/ "Desktop"/ "flexisaf"/ "classification" / "owlix"/ ".docs" / "history.txt"
+        default_path = Path.home()/ "Desktop"/ "owlix"/ ".docs" / "history.txt"
         self.history_file = Path(history_file) if history_file else default_path
         self.commands = []
         self.load()
