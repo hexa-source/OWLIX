@@ -243,3 +243,4 @@ ls -l
 tree
 gistory
 history
+history -n 20

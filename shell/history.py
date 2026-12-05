@@ -3,19 +3,29 @@ from pathlib import Path
 import argparse
 
 
-
 class CommandHistory:
     """Persistent command history for OWLIX."""
 
     def __init__(self, history_file=None):
-        default_path = Path.home()/ "Desktop"/ "owlix"/ ".docs" / "history.txt"
-        self.history_file = Path(history_file) if history_file else default_path
+
+        default_path = Path.home() / ".owlix" / "history.txt"
+
+        self.history_file = (
+            Path(history_file) if history_file else default_path
+        )
+
         self.commands = []
+
+        # Ensure the history directory exists.
+        self.history_file.parent.mkdir(parents=True, exist_ok=True)
+
         self.load()
 
     def add(self, command):
         self.commands.append(command)
+
         self.history_file.parent.mkdir(parents=True, exist_ok=True)
+
         with self.history_file.open("a", encoding="utf-8") as file:
             file.write(command + "\n")
 
@@ -39,11 +49,9 @@ class CommandHistory:
 
     def clear(self):
         self.commands.clear()
+
         if self.history_file.exists():
             self.history_file.unlink()
-
-
-
 
 
 def create_history_handler(history):
@@ -62,7 +70,7 @@ def create_history_handler(history):
 
         parser = argparse.ArgumentParser(
             prog="history",
-            description="Display and manage OCTORA command history."
+            description="Display and manage OWLIX command history."
         )
 
         options = parser.add_mutually_exclusive_group()
@@ -90,13 +98,11 @@ def create_history_handler(history):
         except SystemExit:
             return
 
-        # Clear command history.
         if args.clear:
             history.clear()
-            print("OCTORA: command history cleared.")
+            print("OWLIX: command history cleared.")
             return
 
-        # Display the most recent N commands.
         if args.number is not None:
 
             if args.number <= 0:
@@ -105,22 +111,18 @@ def create_history_handler(history):
 
             commands = history.get_last(args.number)
 
-        # Search command history.
         elif args.search is not None:
 
             commands = history.search(args.search)
 
-        # Display all commands.
         else:
             commands = history.get_all()
 
         if not commands:
-            print("OCTORA: no history entries found.")
+            print("OWLIX: no history entries found.")
             return
 
-        # Display the commands with line numbers.
         for index, command in enumerate(commands, start=1):
             print(f"{index:5}  {command}")
 
     return history_command
-
