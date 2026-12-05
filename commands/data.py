@@ -79,13 +79,13 @@ def _parser_builder():
     )
 
     parser.add_argument(
-        "--null",
+        "--isnull",
         action="store_true",
         help="Check for null/NaN values"
     )
 
     parser.add_argument(
-        "--duplicate",
+        "--isduplicate",
         action="store_true",
         help="Check for duplicate values"
     )
@@ -554,7 +554,10 @@ def data_command(arguments, context):
             result = df.describe()
 
             finalize_result(
-                result, args, operation="Descriptive Statistics"
+                result, args,
+                context,
+                operation="Descriptive Statistics",
+                description="Obtain descriptive statistics for numeric columns"
             )
 
         except Exception as exc:
@@ -573,7 +576,9 @@ def data_command(arguments, context):
 
             finalize_result(
                 result, args,
-                operation="Descriptive Statistics (All Columns)"
+                context,
+                operation="Descriptive Statistics (All Columns)",
+                description="Obtain the descriptive statistics for all columns."
             )
 
         except Exception as exc:
@@ -640,7 +645,10 @@ def data_command(arguments, context):
         )
 
         finalize_result(
-            result, args, operation="Reset Index"
+            result, args,
+            context,
+            operation="Reset Index",
+            description="Reset all observation index"
         )
 
         return
@@ -658,7 +666,9 @@ def data_command(arguments, context):
         result = df.head(args.head)
 
         finalize_result(
-            result, args, operation="Head"
+            result, args,
+            context,
+            operation="Head"
         )
 
         return
@@ -900,7 +910,7 @@ def data_command(arguments, context):
     # NULL ANALYSIS
     # --------------------------------------------------------
 
-    elif args.null:
+    elif args.isnull:
 
         print("\nMissing Values")
         print("-" * 50)
@@ -916,7 +926,7 @@ def data_command(arguments, context):
     # DUPLICATE ANALYSIS
     # --------------------------------------------------------
 
-    elif args.duplicate:
+    elif args.isduplicate:
 
         result = df.duplicated().sum()
 
@@ -996,7 +1006,9 @@ def data_command(arguments, context):
             print(f"Remaining missing values: {df[column].isna().sum()}")
 
             finalize_result(
-                df, args, operation="Missing Values Updated"
+                df, args,
+                context,
+                operation="Missing Values Updated"
             )
 
         except (TypeError, ValueError) as exc:
@@ -1020,7 +1032,9 @@ def data_command(arguments, context):
         print(f"Remaining rows: {len(df):,}")
 
         finalize_result(
-            df, args, operation="Remove Missing Values"
+            df, args,
+            context,
+            operation="Remove Missing Values"
         )
 
         return
@@ -1041,7 +1055,9 @@ def data_command(arguments, context):
         print(f"Remaining rows: {len(df):,}")
 
         finalize_result(
-            df, args, operation="Remove Duplicates"
+            df, args,
+            context,
+            operation="Remove Duplicates"
         )
 
         return

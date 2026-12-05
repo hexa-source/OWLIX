@@ -339,8 +339,8 @@ footer {
     <a href="#column">--column</a>
 
     <a class="group" href="#cleaning">3. Data Cleaning</a>
-    <a href="#null">--null</a>
-    <a href="#duplicate">--duplicate</a>
+    <a href="#null">--isnull</a>
+    <a href="#duplicate">--isduplicate</a>
     <a href="#rmnull">--rmnull</a>
     <a href="#rmduplicate">--rmduplicate</a>
     <a href="#fillnull">--fillnull</a>
@@ -863,7 +863,7 @@ data --column customer_id</code></pre>
 </section>
 
 <section id="null">
-    <h2><span class="command-number">13</span> --null</h2>
+    <h2><span class="command-number">13</span> --isnull</h2>
 
     <h3>Purpose</h3>
     <p>
@@ -872,10 +872,10 @@ data --column customer_id</code></pre>
     </p>
 
     <h3>Syntax</h3>
-    <div class="syntax">data --null</div>
+    <div class="syntax">data --isnull</div>
 
     <h3>Example</h3>
-    <pre><code>data --null
+    <pre><code>data --isnull
 
 age              0
 gender          20
@@ -891,7 +891,7 @@ credit_score     5</code></pre>
 </section>
 
 <section id="duplicate">
-    <h2><span class="command-number">14</span> --duplicate</h2>
+    <h2><span class="command-number">14</span> --isduplicate</h2>
 
     <h3>Purpose</h3>
     <p>
@@ -899,10 +899,10 @@ credit_score     5</code></pre>
     </p>
 
     <h3>Syntax</h3>
-    <div class="syntax">data --duplicate</div>
+    <div class="syntax">data --isduplicate</div>
 
     <h3>Example</h3>
-    <pre><code>data --duplicate
+    <pre><code>data --isduplicate
 
 Duplicate rows: 15</code></pre>
 
@@ -975,7 +975,7 @@ Duplicate rows: 15</code></pre>
     </p>
 
     <h3>Syntax</h3>
-    <div class="syntax">data --fillnull {mean,median,mode}</div>
+    <div class="syntax">data --fillnull {mean,median,mode} --column COLUMN</div>
 
     <h3>Options</h3>
     <table>
@@ -998,9 +998,9 @@ Duplicate rows: 15</code></pre>
     </table>
 
     <h3>Examples</h3>
-    <pre><code>data --fillnull mean
-data --fillnull median
-data --fillnull mode</code></pre>
+    <pre><code>data --fillnull mean --column COLUMN
+data --fillnull median --column COLUMN
+data --fillnull mode --column COLUMN</code></pre>
 
     <div class="note">
         The selected strategy should be appropriate for the variable.

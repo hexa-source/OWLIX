@@ -224,3 +224,22 @@ git add.
 git add .
 git commit -m "Describe your new task"
 git push
+owlix --doc
+history
+cd ..
+data --registry
+data --session
+data --null
+data --head
+data --load grade.csv
+data --load grades.csv
+data --head
+data --null
+data --session
+data --fillnull mean Grade
+data --fillnull mean
+data --fillnull mean --column Grade
+ls -l
+tree
+gistory
+history
