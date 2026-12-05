@@ -5,6 +5,6 @@ seaborn
 pandas
 numpy
 scikit-learn
-prompt-toolkit
+prompt_toolkit==3.0.53
 rich
 

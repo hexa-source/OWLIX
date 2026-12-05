@@ -17,8 +17,8 @@ from commands.data import create_data_handler
 
 def start_terminal():
 
-    load_builtin_commands()
     history = CommandHistory()
+    load_builtin_commands(history)
     context = Context()
     register_command("data", create_data_handler(context))
 

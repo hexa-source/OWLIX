@@ -244,3 +244,7 @@ tree
 gistory
 history
 history -n 20
+cd ..
+cd owlix_test
+python -m venv owlix_env
+source owlix_env/Scripts/activate
